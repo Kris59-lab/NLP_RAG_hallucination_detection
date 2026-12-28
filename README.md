@@ -43,7 +43,17 @@ Le premier module télécharge [source_info.jsonl](https://raw.githubusercontent
 
 Le notebook contient l’exploration, les métriques ROUGE, chrF et BERTScore, et leurs résultats.
 
-### 2. Évaluer les méthodes
+### 2. Vérifier les réponses par inférence
+
+Le [notebook de Kristale](notebooks/partie_B.ipynb) reprend les données et le protocole de la partie A. Il compare DeBERTa-MNLI et HHEM à ROUGE-1, puis examine les contradictions, les ajouts sans appui et 30 réponses relues.
+
+```bash
+jupyter notebook notebooks/partie_B.ipynb
+```
+
+Les scores de fidélité de l’expérience sont fournis dans `reports/scores/scores_mnli.csv` et `scores_hhem.csv`. Le notebook recalcule les seuils sur la validation et les prédictions sur le test. Les dix contrôles NLI, les commentaires de relecture et l’essai sur la réponse 15104 proviennent des mesures enregistrées du projet et figurent dans `reports/partie_b/`.
+
+### 3. Évaluer les méthodes
 
 ```bash
 python -m src.evaluation

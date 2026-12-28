@@ -1,0 +1,11 @@
+premisse,hypothese,attendu,cas,contradiction,neutral,entailment,prediction,rouge1,accord
+Roast the beef for 4 1/2 hours at 250 degrees.,The beef roasts for 4 1/2 hours.,entailment,Durée exacte,0.0003421189,0.0026982008,0.9969597,entailment,1.0,True
+Roast the beef for 4 1/2 hours at 250 degrees.,The beef roasts for 3 1/2 hours.,contradiction,Durée modifiée,0.9844319,0.010317377,0.0052507184,contradiction,0.875,True
+Roast the beef for 4 1/2 hours at 250 degrees.,Let the roast rest 20 minutes.,neutral,Repos non documenté,0.3222515,0.67346984,0.004278639,neutral,0.3333333333333333,True
+The library is closed on Sundays and opens at 9 a.m. on Mondays.,"On Sundays, the library is not open.",entailment,Reformulation,0.0005896054,0.0019277426,0.9974827,entailment,0.8571428571428571,True
+The library is closed on Sundays and opens at 9 a.m. on Mondays.,The library is open on Sundays.,contradiction,Négation,0.99472284,0.0008248,0.004452372,contradiction,1.0,True
+The library is closed on Sundays and opens at 9 a.m. on Mondays.,The library has free Wi-Fi.,neutral,Service non documenté,0.0015052113,0.9978635,0.0006312398,neutral,0.3333333333333333,True
+"In 2021, Maya won the silver medal in the 100-metre race.",Maya came second in the race.,entailment,Équivalence lexicale,0.38388416,0.025083253,0.5910326,entailment,0.6666666666666666,True
+"In 2021, Maya won the silver medal in the 100-metre race.",Maya won the gold medal in that race.,contradiction,Médaille modifiée,0.99933296,0.00027524054,0.00039181585,contradiction,0.75,True
+"In 2021, Maya won the silver medal in the 100-metre race.",Maya trained in Paris.,neutral,Lieu absent,0.00089733023,0.9989705,0.0001322424,neutral,0.5,True
+Only adults can enter the gallery.,Children are allowed into the gallery.,contradiction,Restriction inversée,0.9910535,0.007108318,0.0018381524,contradiction,0.3333333333333333,True
