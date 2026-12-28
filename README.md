@@ -4,8 +4,6 @@ Nous étudions la **fidélité aux passages fournis** sur RAGTruth QA en anglais
 
 **Résultat principal.** Sur 900 réponses, LettuceDetect retrouve 114 des 160 réponses annotées et produit 78 fausses alertes. Son F1 positif atteint 0,648 et son F1 macro 0,781. Son rappel sur les contradictions manifestes est de 8 sur 26. 
 
-[Diapositives](reports/Presentation_NLP.pdf) · [Vidéo de secours](reports/Demo_LettuceDetect.mp4) · 
-
 ## Équipe
 
 | Membre | Partie | Périmètre |
