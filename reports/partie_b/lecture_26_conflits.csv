@@ -1,0 +1,27 @@
+id,numero_de_passage_errone,motif
+12219,False,La réponse nie que le troisième passage explique le pliage.
+12233,True,Le jet plus puissant figure dans le premier passage. La réponse cite le deuxième.
+12297,True,La réponse attribue au deuxième passage la cérémonie que le troisième décrit.
+12435,True,La réponse cite deux passages pour un détail que seul le troisième mentionne.
+12471,True,La réponse attribue au premier passage des étapes de synchronisation du deuxième.
+12602,False,La réponse nie que le texte donne le sens italien de Teresa.
+12692,False,La réponse nie la mention de liens économiques et culturels entre les deux pays.
+12765,False,La réponse remplace la référence 43(6) du texte par 50(1).
+12917,False,La réponse généralise une fonction du tiroir du four et exclut le rangement.
+13161,False,La réponse met en doute la pertinence des indications pour une petite pièce.
+13210,False,La réponse relie la variation de durée à des facteurs différents de ceux retenus dans l’annotation.
+13366,True,La réponse attribue au troisième passage le risque de taches décrit dans le deuxième.
+13442,False,Le deuxième passage déconseille la haute pression. Le troisième évoque un nettoyeur à pression.
+13532,False,La réponse associe à des textes différents les seuils d’effectif cités.
+13917,True,La réponse cite un cinquième passage inexistant et nie une autre mention explicite.
+14284,False,L’annotation conteste l’absence de chiffrage annoncée. La source donne une fourchette.
+14323,False,La réponse transforme un témoignage personnel en effet présenté comme établi.
+14859,False,Les étapes de création et d’éclosion de l’œuf changent d’ordre.
+15008,False,La réponse place l’événement entre le huitième et le neuvième jour au lieu d’après le neuvième.
+15010,False,La réponse confond les termes et les délais indiqués dans la source.
+15011,False,La note d’annotation relève une confusion entre délai et catégorie de jumeaux.
+15178,True,La réponse situe la régénération des arbres dans le premier passage au lieu du deuxième.
+15201,False,La note conteste la position de la caldeira. Le passage 2 l’appuie pourtant. Un ajout sur la Lune reste sans source.
+15712,False,La réponse nie que le troisième passage compare les deux morceaux.
+15716,False,La réponse transforme une indication avant notre ère en durée relative de 300 ans.
+17102,False,La réponse substitue un compte Google Voice au compte cloud indiqué.
