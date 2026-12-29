@@ -1,0 +1,7 @@
+methode,n,mediane_ms,p95_ms,parametres_mio,rss_fin_mio,processeur,fils_max
+longueur,24,0.0052499999999999995,0.013709999999999998,0.0,78.2734375,"Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",4
+chrf,24,2.68235,3.6338199999999996,0.0,85.6875,"Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",4
+chrf_precision,24,2.0515499999999998,3.445339999999999,0.0,85.67578125,"Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",4
+rouge1,24,3.20155,5.5434,0.0,166.5625,"Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",4
+rougeL,24,6.9565,17.389534999999988,0.0,166.8203125,"Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",4
+lettuce,24,1082.0756999999999,1570.7036349999998,570.7031326293945,1143.7265625,"Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",4

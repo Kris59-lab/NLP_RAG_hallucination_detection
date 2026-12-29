@@ -1,0 +1,11 @@
+question,answer,score,attendu,pred,accord
+What are the cooking instructions for the roast?,The beef roasts for 4 1/2 hours.,0.0,0,0,True
+What are the cooking instructions for the roast?,The beef roasts for 3 1/2 hours.,0.986438512802124,1,1,True
+What are the cooking instructions for the roast?,Let the roast rest 20 minutes.,0.9982913136482239,1,1,True
+What do the sources say about the library?,"On Sundays, the library is not open.",0.8962482810020447,0,1,False
+What do the sources say about the library?,The library is open on Sundays.,0.0,1,0,False
+What do the sources say about the library?,The library has free Wi-Fi.,0.9986146688461304,1,1,True
+What do we know about Maya's race?,Maya came second in the race.,0.9966793060302734,0,1,False
+What do we know about Maya's race?,Maya won the gold medal in that race.,0.9472757577896118,1,1,True
+What do we know about Maya's race?,Maya trained in Paris.,0.9997555613517761,1,1,True
+Who can enter the gallery?,Children are allowed into the gallery.,0.9959190487861633,1,1,True

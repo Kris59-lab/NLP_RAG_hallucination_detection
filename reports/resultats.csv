@@ -1,4 +1,5 @@
 methode,precision,rappel,f1,ic_bas,ic_haut,f1_macro,trouvees,fausses_alertes
+LettuceDetect,0.5938,0.7125,0.6477,0.5855,0.7062,0.781,114,78
 HHEM,0.4661,0.7312,0.5693,0.5094,0.6227,0.721,117,134
 DeBERTa-MNLI,0.303,0.8125,0.4414,0.39,0.4904,0.5849,130,299
 chrF (précision),0.3091,0.7188,0.4323,0.3803,0.4819,0.5971,115,257
