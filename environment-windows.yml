@@ -1,0 +1,35 @@
+name: rag-fhaleina
+channels:
+  - https://repo.anaconda.com/pkgs/main
+  - nodefaults
+dependencies:
+  - python=3.13.18
+  - pip
+  - numpy=2.3.5
+  - pandas=2.3.3
+  - scikit-learn=1.7.2
+  - matplotlib=3.11.2
+  - notebook=7.6.3
+  - nbclient=0.11.0
+  - ipykernel=7.3.0
+  - ipython=9.17.1
+  - nbformat=5.11.1
+  - pytorch=2.15.0=gpu_cuda129*
+  - tokenizers=0.22.2
+  - safetensors=0.8.0
+  - jiter=0.16.0
+  - pydantic>=2
+  - regex
+  - lxml
+  - pywin32
+  - tk
+  - pyyaml
+  - tqdm
+  - nltk
+  - psutil
+  - brotli
+  - requests
+  - filelock
+  - packaging
+  - pip:
+      - -r requirements.txt

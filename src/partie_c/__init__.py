@@ -1,0 +1,1 @@
+"""Outils de détection par segments pour la partie C."""

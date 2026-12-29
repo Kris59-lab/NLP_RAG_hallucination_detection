@@ -58,30 +58,48 @@ def mesurer(nom, y, pred):
             "trouvees": int((pred * y).sum()), "fausses_alertes": int((pred * (1 - y)).sum())}
 
 
+def predire(cle, scores, validation, test):
+    """Aligne les scores par id et renvoie les décisions dans l'ordre du test."""
+    if not {"id", "score"}.issubset(scores.columns):
+        raise ValueError(f"{cle} : colonnes id et score requises.")
+    valeurs = scores.set_index("id", verify_integrity=True).score
+    ids_test = pd.Index(test.id)
+    attendus = ids_test.append(pd.Index(validation.id))
+    # Une méthode à seuil fixe peut aussi fournir le test seul (protocole A).
+    if cle in SEUIL_FIXE and len(valeurs) == len(test):
+        attendus = ids_test
+    if not attendus.is_unique or not valeurs.index.sort_values().equals(attendus.sort_values()):
+        raise ValueError(f"{cle} : identifiants incompatibles avec le découpage.")
+    if not np.isfinite(valeurs).all():
+        raise ValueError(f"{cle} : scores manquants ou non finis.")
+    if cle == "lettuce" and not valeurs.between(0, 1).all():
+        raise ValueError("LettuceDetect : score hors de [0, 1].")
+    # Même sens pour tous : plus c'est haut, plus la réponse est suspecte.
+    suspicion = -valeurs if METHODES[cle][1] else valeurs
+    if cle in SEUIL_FIXE:
+        seuil = SEUIL_FIXE[cle]
+    else:
+        seuil = meilleur_seuil(validation.label, suspicion.loc[validation.id])
+    return (suspicion.loc[ids_test].to_numpy() >= seuil).astype(int)
+
+
 def evaluer(df):
-    """Seuil choisi sur la validation, mesures sur le test."""
-    PREDICTIONS.mkdir(parents=True, exist_ok=True)
-    y_test = df[df.split == "test"].label.to_numpy()
+    """Évalue les méthodes disponibles sur le même test avant d'écrire les rapports."""
+    if not df.id.is_unique:
+        raise ValueError("Chaque réponse doit avoir un identifiant unique.")
+    val, test = (df[df.split == s] for s in ("val", "test"))
+    y_test = test.label.to_numpy()
     lignes = [mesurer(REFERENCE, y_test, np.ones_like(y_test))]
+    predictions = {}
     for chemin in sorted(SCORES.glob("scores_*.csv")):
         cle = chemin.stem.removeprefix("scores_")
         if cle not in METHODES:
             raise KeyError(f"Ajouter « {cle} » dans METHODES (src/evaluation.py)")
-        nom, eleve_veut_dire_fidele = METHODES[cle]
-        d = df[["id", "split", "label"]].merge(pd.read_csv(chemin), on="id", validate="one_to_one")
-        # Même sens pour tous : plus c'est haut, plus la réponse est suspecte
-        d["suspicion"] = -d.score if eleve_veut_dire_fidele else d.score
-        val, test = d[d.split == "val"], d[d.split == "test"]
-        if len(test) != len(y_test) or test.score.isna().any():
-            raise ValueError(f"{chemin.name} : il manque des scores sur le test")
-        if cle in SEUIL_FIXE:
-            seuil = SEUIL_FIXE[cle]
-        elif len(val) != (df.split == "val").sum() or val.score.isna().any():
-            raise ValueError(f"{chemin.name} : il manque des scores sur la validation")
-        else:
-            seuil = meilleur_seuil(val.label, val.suspicion)
-        pred = (test.suspicion >= seuil).astype(int)
-        lignes.append(mesurer(nom, test.label.to_numpy(), pred.to_numpy()))
+        pred = predire(cle, pd.read_csv(chemin), val, test)
+        predictions[cle] = pred
+        lignes.append(mesurer(METHODES[cle][0], y_test, pred))
+    PREDICTIONS.mkdir(parents=True, exist_ok=True)
+    for cle, pred in predictions.items():
         test[["id", "label"]].assign(pred=pred).to_csv(
             PREDICTIONS / f"pred_{cle}.csv", index=False)
     resultats = pd.DataFrame(lignes).sort_values("f1", ascending=False).reset_index(drop=True)
